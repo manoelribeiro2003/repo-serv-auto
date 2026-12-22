@@ -3,6 +3,9 @@ import { ConfigModule, ConfigType } from '@nestjs/config';
 import { APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
+
+import { TRPCModule } from 'nestjs-trpc';
+
 import appConfig from './config/app.config.js';
 import { UsersModule } from './users/users.module.js';
 
@@ -12,16 +15,15 @@ const nodeEnv = process.env.NODE_ENV ?? 'development';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: nodeEnv === 'production' ? '.env' : '.env.development',
+      envFilePath:
+        nodeEnv === 'production' ? 'env/.env' : 'env/.env.development',
       load: [appConfig],
     }),
-
     TypeOrmModule.forRootAsync({
-      imports: [ConfigModule.forFeature(appConfig)],
       inject: [appConfig.KEY],
       useFactory: (config: ConfigType<typeof appConfig>) => config.database,
     }),
-
+    TRPCModule,
     UsersModule,
   ],
   providers: [

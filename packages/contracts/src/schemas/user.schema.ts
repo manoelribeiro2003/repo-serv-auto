@@ -20,16 +20,16 @@ export type UserFactory = z.infer<typeof UserFactory>;
 
 export const UserSchema = z
   .object({
-    id: z.uuid(), //id
-    name: z.string().min(3, "Nome muito curto"), //nome
-    email: z.email("E-mail inválido").trim().toLowerCase(), //email
-    badge: z.string().min(5), //cracha
-    password: z.string().min(8, "Senha muito curta"), //senha
-    unit: UserUnit, //unidade
-    factory: UserFactory, //fabrica
-    role: UserRole, //permissão de acesso
-    createdAt: z.iso.datetime(), //criado em
-    updatedAt: z.iso.datetime(), //atualizado em
+    id: z.uuid(),
+    name: z.string().trim().min(2, "Nome muito curto"),
+    email: z.email("E-mail inválido").trim().toLowerCase(),
+    badge: z.string().trim().min(5),
+    password: z.string().trim().min(4, "Senha muito curta"),
+    unit: UserUnit,
+    factory: UserFactory,
+    role: UserRole,
+    createdAt: z.iso.datetime(),
+    updatedAt: z.iso.datetime(),
   })
   .meta({ id: "User" });
 export type User = z.infer<typeof UserSchema>;

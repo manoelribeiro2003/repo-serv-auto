@@ -12,42 +12,44 @@ import {
   UserFactory,
 } from '@repo/contracts';
 
-@Entity('users')
+@Entity('usuarios')
 export class UserEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ length: 100 })
-  nome: string;
+  @Column({ length: 100, name: 'nome' })
+  name: string;
 
-  @Column({ unique: true })
+  @Column({ unique: true, name: 'email' })
   email: string;
 
-  @Column({ select: false })
-  senha: string;
+  @Column({ unique: true, name: 'cracha' })
+  badge?: string;
 
-  @Column({ nullable: true })
-  chacha?: string;
+  @Column({ select: false, name: 'senha' })
+  password: string;
+
+  @Column({
+    type: 'enum',
+    enum: UserUnit.options,
+    name: 'unidade',
+  })
+  unit?: string;
+
+  @Column({
+    type: 'enum',
+    enum: UserFactory.options,
+    name: 'fabrica',
+  })
+  factory: string;
 
   @Column({
     type: 'enum',
     enum: UserRoleSchema.options,
     default: 'user',
+    name: 'permissao_acesso',
   })
   role: string;
-
-  @Column({
-    type: 'enum',
-    enum: UserUnit.options,
-    nullable: true,
-  })
-  unidade?: string;
-
-  @Column({
-    type: 'enum',
-    enum: UserFactory.options,
-  })
-  fabrica: string;
 
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;

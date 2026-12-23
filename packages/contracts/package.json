@@ -4,14 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "dev": "tsc -p tsconfig.json --watch"
+    ".": "./src/schemas/index.ts",
+    "./server": "./src/server/server.ts",
+    "./client": "./src/client/client.ts",
+    "./schemas": "./src/schemas/index.ts"
   },
   "peerDependencies": {
     "zod": "^4.6.7",

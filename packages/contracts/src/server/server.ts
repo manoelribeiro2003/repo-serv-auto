@@ -13,7 +13,7 @@ import { z } from "zod";
 
 const t = initTRPC.create();
 const publicProcedure = t.procedure;
-import { UserResponseSchema, CreateUserSchema, UpdateUserSchema } from "./C:/Users/manoe/Documents/Projetos/node/repo-serv-auto/apps/api/src/users/./users.schema.js";
+import { UserResponseSchema, CreateUserSchema, UpdateUserSchema } from "@repo/contracts";
 
 const appRouter = t.router({
   users: t.router({

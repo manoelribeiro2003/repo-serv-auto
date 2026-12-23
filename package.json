@@ -21,7 +21,7 @@
     "node": ">=24"
   },
   "config": {
-    "commitizen":{
+    "commitizen": {
       "path": "cz-emoji-conventional"
     }
   }

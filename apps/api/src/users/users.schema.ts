@@ -39,16 +39,16 @@ export const CreateUserSchema = UserSchema.omit({
   createdAt: true,
   updatedAt: true,
 }).meta({ id: "CreateUser" });
-export type CreateUser = z.infer<typeof CreateUserSchema>;
+export type CreateUserType = z.infer<typeof CreateUserSchema>;
 
 export const UpdateUserSchema = CreateUserSchema.partial()
   .refine((data) => Object.keys(data).length > 0, {
     message: "Informe pelo menos um campo para atualização",
   })
   .meta({ id: "UpdateUser" });
-export type UpdateUser = z.infer<typeof UpdateUserSchema>;
+export type UpdateUserType = z.infer<typeof UpdateUserSchema>;
 
 export const UserResponseSchema = UserSchema.omit({
   password: true,
 }).meta({ id: "UserResponse" });
-export type UserResponse = z.infer<typeof UserResponseSchema>;
+export type UserResponseType = z.infer<typeof UserResponseSchema>;

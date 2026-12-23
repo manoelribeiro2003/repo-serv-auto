@@ -13,7 +13,7 @@ import { z } from "zod";
 
 const t = initTRPC.create();
 const publicProcedure = t.procedure;
-import { UserResponseSchema, CreateUserSchema, UpdateUserSchema } from "@repo/contracts";
+import { UserResponseSchema, CreateUserSchema, UpdateUserSchema } from "@repo/contracts/schemas";
 
 const appRouter = t.router({
   users: t.router({

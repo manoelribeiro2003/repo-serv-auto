@@ -6,7 +6,7 @@ import {
   UpdateUserSchema,
   type UpdateUserType,
   UserResponseSchema,
-} from '@repo/contracts';
+} from '@repo/contracts/schemas';
 import { UsersService } from './users.service.js';
 
 @Router({ alias: 'users' })

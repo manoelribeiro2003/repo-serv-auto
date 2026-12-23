@@ -10,7 +10,7 @@ import {
   UserRole as UserRoleSchema,
   UserUnit,
   UserFactory,
-} from '../users.schema.js';
+} from '@repo/contracts/schemas';
 
 @Entity('usuarios')
 export class UserEntity {

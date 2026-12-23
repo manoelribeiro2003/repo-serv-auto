@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { CreateUserDto, UpdateUserDto } from './dto/user.dto.js';
+import type { CreateUserType, UpdateUserType } from './users.schema.js';
 
 @Injectable()
 export class UsersService {
-  create(dto: CreateUserDto) {}
+  create(data: CreateUserType) {}
   findOne(id: string) {}
   findAll() {}
-  update(id: string, dto: UpdateUserDto) {}
+  update(id: string, data: UpdateUserType) {}
   remove(id: string) {}
 }

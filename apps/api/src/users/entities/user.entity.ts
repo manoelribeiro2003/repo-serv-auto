@@ -10,7 +10,7 @@ import {
   UserRole as UserRoleSchema,
   UserUnit,
   UserFactory,
-} from '@repo/contracts';
+} from '../users.schema.js';
 
 @Entity('usuarios')
 export class UserEntity {
@@ -24,7 +24,7 @@ export class UserEntity {
   email: string;
 
   @Column({ unique: true, name: 'cracha' })
-  badge?: string;
+  badge: string;
 
   @Column({ select: false, name: 'senha' })
   password: string;
@@ -34,7 +34,7 @@ export class UserEntity {
     enum: UserUnit.options,
     name: 'unidade',
   })
-  unit?: string;
+  unit: string;
 
   @Column({
     type: 'enum',

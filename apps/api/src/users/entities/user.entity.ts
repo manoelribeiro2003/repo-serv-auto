@@ -1,59 +1,58 @@
 import {
+  type UserFactoryType,
+  UserRoleSchema,
+  type UserRoleType,
+  type UserUnitType,
+} from '@repo/contracts/schemas';
+import {
+  BeforeInsert,
+  BeforeUpdate,
   Column,
-  CreateDateColumn,
   Entity,
   PrimaryGeneratedColumn,
-  UpdateDateColumn,
 } from 'typeorm';
-
-import {
-  UserRole as UserRoleSchema,
-  UserUnit,
-  UserFactory,
-} from '@repo/contracts/schemas';
+import { nowDateTime } from '../../utils/now-date-time.js';
 
 @Entity('usuarios')
 export class UserEntity {
-  @PrimaryGeneratedColumn('uuid')
-  id: string;
+  @PrimaryGeneratedColumn()
+  id: number;
 
-  @Column({ length: 100, name: 'nome' })
+  @Column({ length: 100, name: 'nome', type: 'varchar' })
   name: string;
 
-  @Column({ unique: true, name: 'email' })
-  email: string;
-
-  @Column({ unique: true, name: 'cracha' })
+  @Column({ unique: true, name: 'cracha', type: 'varchar' })
   badge: string;
 
-  @Column({ select: false, name: 'senha' })
+  @Column({ select: false, name: 'senha', type: 'varchar' })
   password: string;
 
-  @Column({
-    type: 'enum',
-    enum: UserUnit.options,
-    name: 'unidade',
-  })
-  unit: string;
+  @Column({ name: 'unidade', type: 'varchar' })
+  unit: UserUnitType;
+
+  @Column({ name: 'fabrica', type: 'varchar' })
+  factory: UserFactoryType;
 
   @Column({
-    type: 'enum',
-    enum: UserFactory.options,
-    name: 'fabrica',
-  })
-  factory: string;
-
-  @Column({
-    type: 'enum',
-    enum: UserRoleSchema.options,
-    default: 'user',
+    default: UserRoleSchema.enum.user,
     name: 'permissao_acesso',
+    type: 'varchar',
   })
-  role: string;
+  role: UserRoleType;
 
-  @CreateDateColumn({ type: 'timestamptz' })
-  createdAt: Date;
+  @Column({ name: 'created_at', type: 'varchar', length: 19, update: false })
+  createdAt: string;
 
-  @UpdateDateColumn({ type: 'timestamptz' })
-  updatedAt: Date;
+  @Column({ name: 'updated_at', type: 'varchar', length: 19 })
+  updatedAt: string;
+
+  @BeforeInsert()
+  setCreatedAt() {
+    this.createdAt = this.updatedAt = nowDateTime();
+  }
+
+  @BeforeUpdate()
+  setUpdatedAt() {
+    this.updatedAt = nowDateTime();
+  }
 }

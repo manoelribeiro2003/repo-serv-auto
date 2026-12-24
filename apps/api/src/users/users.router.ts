@@ -15,11 +15,11 @@ export class UsersRouter {
 
   @Query({
     input: z.object({
-      id: z.uuid(),
+      id: z.number().int().positive(),
     }),
     output: UserResponseSchema,
   })
-  getById(@Input('id') id: string) {
+  getById(@Input('id') id: number) {
     return this.usersService.findOne(id);
   }
 
@@ -40,22 +40,22 @@ export class UsersRouter {
 
   @Mutation({
     input: z.object({
-      id: z.uuid(),
+      id: z.number().int().positive(),
       data: UpdateUserSchema,
     }),
     output: UserResponseSchema,
   })
-  update(@Input('id') id: string, @Input('data') data: UpdateUserType) {
+  update(@Input('id') id: number, @Input('data') data: UpdateUserType) {
     return this.usersService.update(id, data);
   }
 
   @Mutation({
     input: z.object({
-      id: z.uuid(),
+      id: z.number().int().positive(),
     }),
     output: z.boolean(),
   })
-  delete(@Input('id') id: string) {
+  delete(@Input('id') id: number) {
     return this.usersService.remove(id);
   }
 }

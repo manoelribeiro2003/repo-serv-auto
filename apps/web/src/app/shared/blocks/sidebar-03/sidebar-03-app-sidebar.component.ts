@@ -1,46 +1,29 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
-import { NgIcon, provideIcons } from '@ng-icons/core';
+import { provideIcons } from '@ng-icons/core';
 import { lucideGalleryVerticalEnd } from '@ng-icons/lucide';
 
 import { ZardSidebarImports } from '@/shared/components/sidebar/sidebar.imports';
 
-interface NavItem {
-  readonly title: string;
-  readonly url: string;
-  readonly isActive?: boolean;
-}
-
-interface NavGroup {
-  readonly title: string;
-  readonly url: string;
-  readonly items: readonly NavItem[];
-}
+import { routes } from '../../../app.routes';
+import { getSidebarNavigation } from '@/shared/utils/navigation/navigation';
 
 @Component({
   selector: 'lib-sidebar-03-app-sidebar',
   standalone: true,
-  imports: [...ZardSidebarImports],
-  viewProviders: [provideIcons({ lucideGalleryVerticalEnd })],
+  imports: [...ZardSidebarImports, RouterLink, RouterLinkActive],
+  viewProviders: [
+    provideIcons({
+      lucideGalleryVerticalEnd,
+    }),
+  ],
   templateUrl: './sidebar-03-app-sidebar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'contents' },
+  host: {
+    class: 'contents',
+  },
 })
 export class Sidebar03AppSidebarComponent {
-  // This is sample data.
-  protected readonly navMain: readonly NavGroup[] = [
-    {
-      title: 'Cadastro Plastisol',
-      url: '#',
-      items: [],
-    },
-    {
-      title: 'Matrizaria FAB 3',
-      url: '#',
-      items: [
-        { title: 'Ver matrizes', url: '#' },
-        // { title: 'Data Fetching', url: '#', isActive: true },
-      ],
-    },
-  ];
+  protected readonly navMain = getSidebarNavigation(routes);
 }

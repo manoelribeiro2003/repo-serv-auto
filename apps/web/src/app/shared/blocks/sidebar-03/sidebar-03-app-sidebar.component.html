@@ -2,8 +2,17 @@
   <div z-sidebar-header>
     <ul z-sidebar-menu>
       <li z-sidebar-menu-item>
-        <a z-sidebar-menu-button zSize="lg" href="#" class="h-auto! justify-start">
-          <img src="brand-engenharia-qualidade.png" alt="Logo" class="h-auto w-full max-w-full object-contain" />
+        <a
+          z-sidebar-menu-button
+          zSize="lg"
+          routerLink="/"
+          class="h-auto! justify-start"
+        >
+          <img
+            src="brand-engenharia-qualidade.png"
+            alt="Logo"
+            class="h-auto w-full max-w-full object-contain"
+          />
         </a>
       </li>
     </ul>
@@ -12,17 +21,38 @@
   <z-sidebar-content>
     <div z-sidebar-group>
       <ul z-sidebar-menu>
-        @for (group of navMain; track group.title) {
-          <li z-sidebar-menu-item>
-            <a z-sidebar-menu-button [href]="group.url" class="font-medium">{{ group.title }}</a>
+        @for (group of navMain; track group.url) {
+          <li
+            z-sidebar-menu-item
+            routerLinkActive
+            #groupActive="routerLinkActive"
+            [routerLinkActiveOptions]="{
+              exact: group.children.length === 0
+            }"
+          >
+            <a
+              z-sidebar-menu-button
+              [routerLink]="group.url"
+              [zActive]="groupActive.isActive"
+              class="font-medium"
+            >
+              {{ group.title }}
+            </a>
 
-            @if (group.items.length) {
+            @if (group.children.length) {
               <ul z-sidebar-menu-sub>
-                @for (item of group.items; track item.title) {
+                @for (item of group.children; track item.url) {
                   <li z-sidebar-menu-sub-item>
-                    <a z-sidebar-menu-sub-button [href]="item.url" [zActive]="!!item.isActive">{{
-                      item.title
-                    }}</a>
+                    <a
+                      z-sidebar-menu-sub-button
+                      [routerLink]="item.url"
+                      routerLinkActive
+                      #itemActive="routerLinkActive"
+                      [routerLinkActiveOptions]="{ exact: true }"
+                      [zActive]="itemActive.isActive"
+                    >
+                      {{ item.title }}
+                    </a>
                   </li>
                 }
               </ul>
@@ -33,5 +63,8 @@
     </div>
   </z-sidebar-content>
 
-  <button z-sidebar-rail aria-label="Toggle Sidebar"></button>
+  <button
+    z-sidebar-rail
+    aria-label="Toggle Sidebar"
+  ></button>
 </z-sidebar>

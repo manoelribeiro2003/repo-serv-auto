@@ -1,31 +1,28 @@
-<div class="flex p-5 gap-5">
-
-  <z-card zSize="sm" class=" w-full max-w-xs">
+<div class="flex flex-wrap justify-center gap-5 p-5">
+  @for (automation of automations; track automation.route) {
+  <z-card zSize="sm" class="flex w-full max-w-xs flex-col">
     <z-card-header>
-      <z-card-title [zTitle]="featureName" />
-      <z-card-description zDescription="Weekly snapshots. No more manual exports." />
+      <z-card-title [zTitle]="automation.title" />
+      <z-card-description [zDescription]="automation.description" />
     </z-card-header>
-    <z-card-content>
+
+    <z-card-content class="flex-1">
       <ul class="grid gap-2 py-2 text-sm">
+        @for (step of automation.steps; track step.title) {
         <li class="flex gap-2">
           <ng-icon name="lucideChevronRight" class="text-muted-foreground mt-0.5 size-4 shrink-0" />
-          <span>Choose a schedule (daily, or weekly).</span>
+
+          <span>{{ step.title }}</span>
         </li>
-        <li class="flex gap-2">
-          <ng-icon name="lucideChevronRight" class="text-muted-foreground mt-0.5 size-4 shrink-0" />
-          <span>Send to channels or specific teammates.</span>
-        </li>
-        <li class="flex gap-2">
-          <ng-icon name="lucideChevronRight" class="text-muted-foreground mt-0.5 size-4 shrink-0" />
-          <span>Include charts, tables, and key metrics.</span>
-        </li>
+        }
       </ul>
     </z-card-content>
-    <z-card-footer class="flex-col gap-2">
-      <z-button zSize="sm" class="w-full">Set up scheduled reports</z-button>
-      <z-button zType="outline" zSize="sm" class="w-full">See what's new</z-button>
+
+    <z-card-footer class="mt-auto flex flex-col items-center justify-center gap-2">
+      <z-button zSize="sm" class="w-full" [routerLink]="automation.route">
+        Ir para automação
+      </z-button>
     </z-card-footer>
   </z-card>
-
-
+  }
 </div>

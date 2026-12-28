@@ -12,13 +12,24 @@
         />
 
         <z-breadcrumb>
-          <z-breadcrumb-item class="hidden md:block">
-            <a z-breadcrumb-link href="#">Build Your Application</a>
-          </z-breadcrumb-item>
-          <z-breadcrumb-separator class="hidden md:block" />
-          <z-breadcrumb-item>
-            <span z-breadcrumb-page>Data Fetching</span>
-          </z-breadcrumb-item>
+          @for (item of breadcrumb(); track item.url; let last = $last) {
+            <z-breadcrumb-item
+              [class.hidden]="!last"
+              [class.md:block]="!last"
+            >
+              @if (last) {
+                <span z-breadcrumb-page>{{ item.title }}</span>
+              } @else {
+                <a z-breadcrumb-link [routerLink]="item.url">
+                  {{ item.title }}
+                </a>
+              }
+            </z-breadcrumb-item>
+
+            @if (!last) {
+              <z-breadcrumb-separator class="hidden md:block" />
+            }
+          }
         </z-breadcrumb>
       </div>
     </header>

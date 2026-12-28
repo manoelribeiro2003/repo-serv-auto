@@ -1,0 +1,17 @@
+{
+  "lsp": {
+    "angular": {
+      "initialization_options": {
+        "angular_language_server_path": "apps/web/node_modules/@angular/language-server",
+      },
+    },
+  },
+  "languages": {
+    "TypeScript": {
+      "language_servers": ["angular", "..."],
+    },
+    "HTML": {
+      "language_servers": ["angular", "..."],
+    },
+  },
+}

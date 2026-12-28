@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { Sidebar03Component } from './shared/blocks/sidebar-03/sidebar-03.component';
 
 @Component({

@@ -30,11 +30,9 @@ export class Sidebar03AppSidebarComponent {
   // This is sample data.
   protected readonly navMain: readonly NavGroup[] = [
     {
-      title: 'Engenharia FAB 1',
+      title: 'Cadastro Plastisol',
       url: '#',
-      items: [
-        { title: 'Alterar cadastro Plastisol', url: '#' },
-      ],
+      items: [],
     },
     {
       title: 'Matrizaria FAB 3',

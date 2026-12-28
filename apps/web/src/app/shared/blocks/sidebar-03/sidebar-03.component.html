@@ -1,0 +1,28 @@
+<z-sidebar-provider zDefaultOpen="true">
+  <lib-sidebar-03-app-sidebar />
+
+  <main z-sidebar-inset>
+    <header class="flex h-16 shrink-0 items-center gap-2 border-b">
+      <div class="flex items-center gap-2 px-3">
+        <button z-sidebar-trigger aria-label="Toggle Sidebar"></button>
+
+        <z-separator
+          zOrientation="vertical"
+          class="mr-2 data-[orientation=vertical]:h-4 data-[orientation=vertical]:self-center"
+        />
+
+        <z-breadcrumb>
+          <z-breadcrumb-item class="hidden md:block">
+            <a z-breadcrumb-link href="#">Build Your Application</a>
+          </z-breadcrumb-item>
+          <z-breadcrumb-separator class="hidden md:block" />
+          <z-breadcrumb-item>
+            <span z-breadcrumb-page>Data Fetching</span>
+          </z-breadcrumb-item>
+        </z-breadcrumb>
+      </div>
+    </header>
+
+    <router-outlet />
+  </main>
+</z-sidebar-provider>

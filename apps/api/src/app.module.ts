@@ -6,6 +6,7 @@ import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
 import { TRPCModule } from 'nestjs-trpc';
 import appConfig from './config/app.config.js';
 import { UsersModule } from './users/users.module.js';
+import { MatrizariaModule } from './automations/fabrica-3/matrizaria/matrizaria.module.js';
 
 const nodeEnv = process.env.NODE_ENV ?? 'development';
 
@@ -25,6 +26,7 @@ const nodeEnv = process.env.NODE_ENV ?? 'development';
       basePath: '/trpc'
     }),
     UsersModule,
+    MatrizariaModule,
   ],
   providers: [
     {

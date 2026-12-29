@@ -4,7 +4,6 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import * as argon2 from 'argon2'
 import { type Repository } from 'typeorm';
 import type {
   CreateUserType,
@@ -52,7 +51,7 @@ export class UsersService {
 
     const user = this.userRepository.create({
       ...data,
-      password: await argon2.hash(data.password),
+      password: await data.password,
     });
 
     return this.toResponse(await this.userRepository.save(user));
@@ -77,7 +76,7 @@ export class UsersService {
     Object.assign(user, data);
 
     if (data.password) {
-      user.password = await argon2.hash(data.password);
+      user.password = data.password;
     }
 
     return this.toResponse(await this.userRepository.save(user));

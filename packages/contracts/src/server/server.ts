@@ -13,13 +13,73 @@ import { z } from "zod";
 
 const t = initTRPC.create();
 const publicProcedure = t.procedure;
-import { UserResponseSchema, CreateUserSchema, UpdateUserSchema } from "@repo/contracts/schemas";
+import { MatrizResponseSchema, UserResponseSchema, CreateUserSchema, UpdateUserSchema } from "@repo/contracts/schemas";
 
 const appRouter = t.router({
+  auth: t.router({
+    login: publicProcedure
+      .input(z.object({
+  username: z.string().trim().min(1),
+  password: z.string().min(1),
+}))
+      .output(z.object({
+  token: z.string(),
+  user: z.object({
+    id: z.number(),
+    name: z.string(),
+    role: z.enum(['admin', 'user', 'moderator']),
+  }),
+}))
+      .mutation(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any)
+    }),
+  matrizaria: t.router({
+    getById: publicProcedure
+      .input(z.object({
+      id: z.number().int().positive(),
+    }))
+      .output(MatrizResponseSchema)
+      .query(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any),
+    getByCodMatriz: publicProcedure
+      .input(z.object({
+      id: z.number().int().positive(),
+    }))
+      .output(MatrizResponseSchema)
+      .query(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any),
+    getAll: publicProcedure
+      .output(z.array(MatrizResponseSchema))
+      .query(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any),
+    getAllByCodModelo: publicProcedure
+      .input(z.object({
+      codModelo: z.string().min(1),
+    }))
+      .output(z.array(MatrizResponseSchema))
+      .query(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any),
+    create: publicProcedure
+      .output(MatrizResponseSchema)
+      .mutation(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any),
+    update: publicProcedure
+      .input(z.object({
+      id: z.number().int().positive(),
+    }))
+      .output(MatrizResponseSchema)
+      .mutation(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any),
+    delete: publicProcedure
+      .input(z.object({
+      id: z.number().int().positive(),
+    }))
+      .output(z.boolean())
+      .mutation(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any),
+    atualizarBaseGeral: publicProcedure
+      .output(z.object({
+      total: z.number(),
+      importados: z.number(),
+    }))
+      .mutation(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any)
+    }),
   users: t.router({
     getById: publicProcedure
       .input(z.object({
-      id: z.uuid(),
+      id: z.number().int().positive(),
     }))
       .output(UserResponseSchema)
       .query(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any),
@@ -32,14 +92,14 @@ const appRouter = t.router({
       .mutation(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any),
     update: publicProcedure
       .input(z.object({
-      id: z.uuid(),
+      id: z.number().int().positive(),
       data: UpdateUserSchema,
     }))
       .output(UserResponseSchema)
       .mutation(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any),
     delete: publicProcedure
       .input(z.object({
-      id: z.uuid(),
+      id: z.number().int().positive(),
     }))
       .output(z.boolean())
       .mutation(async () => "PLACEHOLDER_DO_NOT_REMOVE" as any)

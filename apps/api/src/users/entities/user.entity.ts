@@ -13,7 +13,7 @@ import {
 } from 'typeorm';
 import { nowDateTime } from '../../utils/now-date-time.js';
 
-@Entity('usuarios')
+@Entity({ name: 'usuarios', schema: 'matrizaria_fab_3' })
 export class UserEntity {
   @PrimaryGeneratedColumn()
   id: number;

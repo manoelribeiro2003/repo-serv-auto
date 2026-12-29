@@ -3,10 +3,7 @@ import type { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { EnvSchema } from './env.schema.js';
 
 export default registerAs('app', () => {
-  const result = EnvSchema.safeParse({
-    NODE_ENV: process.env.NODE_ENV ?? 'development',
-    ...process.env,
-  });
+  const result = EnvSchema.safeParse(process.env);
 
   if (!result.success) {
     console.error('\nErro nas variáveis de ambiente:\n');
@@ -20,30 +17,23 @@ export default registerAs('app', () => {
 
   const env = result.data;
 
-  let database: TypeOrmModuleOptions;
-
-  if (env.NODE_ENV === 'production') {
-    database = {
-      type: 'postgres',
-      host: env.DATABASE_HOST,
-      port: env.DATABASE_PORT,
-      username: env.DATABASE_USER,
-      password: env.DATABASE_PASSWORD,
-      database: env.DATABASE_NAME,
-      autoLoadEntities: true,
-      synchronize: false,
-    };
-  } else {
-    database = {
-      type: 'better-sqlite3',
-      database: env.DATABASE_SQLITE_PATH,
-      autoLoadEntities: true,
-      synchronize: true,
-    };
-  }
+  const database: TypeOrmModuleOptions = {
+    type: 'postgres',
+    host: env.DATABASE_HOST,
+    port: env.DATABASE_PORT,
+    username: env.DATABASE_USER,
+    password: env.DATABASE_PASSWORD,
+    database: env.DATABASE_NAME,
+    autoLoadEntities: true,
+    synchronize: env.NODE_ENV === 'development',
+  };
 
   return {
     environment: env.NODE_ENV,
     database,
+    planilhas: {
+      baseGeral: env.BASE_GERAL_PATH,
+      deposito: env.PLANILHA_DEPOSITO,
+    },
   };
 });

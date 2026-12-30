@@ -1,9 +1,12 @@
 import { Router, Query, Mutation, Input } from 'nestjs-trpc';
 import { z } from 'zod';
 import { MatrizariaService } from './matrizaria.service.js';
-import { MatrizResponseSchema } from '@repo/contracts/schemas';
-
-const IdSchema = z.number().int().positive();
+import {
+  CreateMatrizSchema,
+  MatrizResponseSchema,
+  UpdateMatrizSchema,
+  type UpdateMatrizType,
+} from '@repo/contracts/schemas';
 
 const CodModeloSchema = z.string().min(1);
 
@@ -13,7 +16,7 @@ export class MatrizariaRouter {
 
   @Query({
     input: z.object({
-      id: IdSchema,
+      id: z.number().int().positive(),
     }),
     output: MatrizResponseSchema,
   })
@@ -23,12 +26,12 @@ export class MatrizariaRouter {
 
   @Query({
     input: z.object({
-      id: IdSchema,
+      id: z.number().int().positive(),
     }),
     output: MatrizResponseSchema,
   })
-  getByCodMatriz(@Input('codMatriz') id: string) {
-    return this.matrizariaService.findOneByCodMatriz(id);
+  getByCodFerramental(@Input('codFerramental') id: string) {
+    return this.matrizariaService.findOneByCodFerramental(id);
   }
 
   @Query({
@@ -44,11 +47,12 @@ export class MatrizariaRouter {
     }),
     output: z.array(MatrizResponseSchema),
   })
-  getAllByCodModelo(@Input('codModelo') codModelo: string) {
-    return this.matrizariaService.findAllByCodModelo(codModelo);
+  getAllByProduto(@Input('produto') produto: string) {
+    return this.matrizariaService.findAllByProduto(produto);
   }
 
   @Mutation({
+    input: CreateMatrizSchema,
     output: MatrizResponseSchema,
   })
   create() {
@@ -57,31 +61,20 @@ export class MatrizariaRouter {
 
   @Mutation({
     input: z.object({
-      id: IdSchema,
+      id: z.number().int().positive(),
+      data: UpdateMatrizSchema,
     }),
     output: MatrizResponseSchema,
   })
-  update(@Input('id') id: number) {
-    return this.matrizariaService.update(id);
+  update(@Input('id') id: number, @Input('data') data: UpdateMatrizType) {
+    return this.matrizariaService.update(id, data);
   }
 
   @Mutation({
-    input: z.object({
-      id: IdSchema,
-    }),
+    input: z.number().int().positive(),
     output: z.boolean(),
   })
   delete(@Input('id') id: number) {
     return this.matrizariaService.remove(id);
-  }
-
-  @Mutation({
-    output: z.object({
-      total: z.number(),
-      importados: z.number(),
-    }),
-  })
-  atualizarBaseGeral() {
-    return this.matrizariaService.importar();
   }
 }

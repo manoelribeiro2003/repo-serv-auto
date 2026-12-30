@@ -5,87 +5,68 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import type { UnidadeType, DepositoType } from '@repo/contracts/schemas'
 
 @Entity({ name: 'matrizes', schema: 'matrizaria_fab_3' })
 export class MatrizEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ length: 50, type: 'varchar' })
-  codModelo: string;
+  @Column({ name: 'gp_ferramental', type: 'varchar', length: 50 })
+  gpFerramental: string;
 
-  @Column({ length: 50, type: 'varchar' })
-  codComponente: string;
-
-  @Column({ length: 100, type: 'varchar' })
-  descModelo: string;
-
-  @Column({ length: 100, type: 'varchar' })
-  descComponente: string;
-
-  @Column({ length: 50, type: 'varchar' })
-  codGrupoMaquina: string;
-
-  @Column({ length: 100, type: 'varchar' })
-  descGrupoMaquina: string;
-
-  @Column({ type: 'integer' })
-  codSeqProc: number;
-
-  @Column({ length: 100, type: 'varchar' })
-  descProcesso: string;
-
-  @Column({ type: 'varchar', length: 10 })
-  codNumeracao: string;
-
-  @Column({ length: 50, type: 'varchar' })
+  @Column({ name: 'cod_ferramental', type: 'varchar', length: 50 })
   codFerramental: string;
 
-  @Column({ length: 50, type: 'varchar' })
-  codRefMatriz: string;
+  @Column({ name: 'desc_ferramental', type: 'varchar', length: 50 })
+  descFerramental: string;
 
-  @Column({ length: 50, type: 'varchar' })
-  unidFerramental: string;
+  @Column({ type: 'int' })
+  quantidade: number;
 
-  @Column({ type: 'integer' })
-  qtdMatrizesDisp: number;
+  @Column({ type: 'boolean' })
+  ativo: boolean;
 
-  @Column({ type: 'integer' })
-  qtdMatrizes: number;
+  @Column({ name: 'ref_matriz', type: 'varchar', length: 50, nullable: true })
+  refMatriz: string | null;
 
-  @Column({ length: 100, type: 'varchar' })
-  descTipoEstrutura: string;
+  @Column({ type: 'varchar', length: 50 })
+  fabrica: string;
 
-  @Column({ length: 50, type: 'varchar' })
-  codSolaBase: string;
+  @Column({ name: 'gp_maquina', type: 'varchar', length: 50, nullable: true })
+  gpMaquina: string | null;
 
-  @Column({ length: 50, type: 'varchar' })
-  deposito: DepositoType;
+  @Column({ type: 'varchar', length: 50 })
+  produto: string;
 
-  @Column({ length: 50, type: 'varchar' })
-  prateleira: string;
+  @Column({ name: 'desc_produto', type: 'varchar', length: 100 })
+  descProduto: string;
 
-  @Column({ length: 50, type: 'varchar' })
-  box: string;
+  @Column({ type: 'varchar', length: 10 })
+  tamanho: string;
 
-  @Column({ length: 50, type: 'varchar' })
-  gaveta: string;
+  @Column({ name: 'nota_fiscal', type: 'varchar', length: 50, nullable: true })
+  notaFiscal: string | null;
 
-  @Column({ length: 50, type: 'varchar' })
-  equipamento: string;
+  @Column({ name: 'dt_emissao', type: 'timestamp', nullable: true })
+  dtEmissao: Date | null;
 
-  @Column({ length: 50, type: 'varchar' })
-  unidade: UnidadeType;
+  @Column({ name: 'dt_chegada', type: 'timestamp', nullable: true })
+  dtChegada: Date | null;
 
-  @Column({ length: 50, type: 'varchar' })
-  codNotaFiscal: string;
+  @Column({ type: 'varchar', length: 50, nullable: true })
+  deposito: string | null;
 
-  @Column({ name: 'dt_emissao' })
-  dtEmissao: Date;
+  @Column({ type: 'varchar', length: 50, nullable: true })
+  prateleira: string | null;
 
-  @Column({ name: 'dt_chegada' })
-  dtChegada: Date;
+  @Column({ type: 'varchar', length: 50, nullable: true })
+  box: string | null;
+
+  @Column({ type: 'varchar', length: 50, nullable: true })
+  gaveta: string | null;
+
+  @Column({ type: 'varchar', length: 10, nullable: true })
+  injetora: string | null;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

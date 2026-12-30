@@ -47,7 +47,7 @@ export const MatrizSchema = z
 export type MatrizType = z.infer<typeof MatrizSchema>;
 
 // Criação
-export const CreateMatrizSchema = MatrizSchema.extend({}).meta({
+export const CreateMatrizSchema = MatrizSchema.omit({ id: true }).meta({
   id: "CreateMatriz",
 });
 export type CreateMatrizType = z.infer<typeof CreateMatrizSchema>;
@@ -59,7 +59,7 @@ export const UpdateMatrizSchema = MatrizSchema.partial().meta({
 export type UpdateMatrizType = z.infer<typeof UpdateMatrizSchema>;
 
 // Resposta da API
-export const MatrizResponseSchema = MatrizSchema.extend({}).meta({
+export const MatrizResponseSchema = MatrizSchema.meta({
   id: "MatrizResponse",
 });
 export type MatrizResponseType = z.infer<typeof MatrizResponseSchema>;

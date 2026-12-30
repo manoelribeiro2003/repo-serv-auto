@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import appConfig from '../../../config/app.config.js';
 import { MatrizEntity } from './entities/matriz.entity.js';
 import { lerPlanilha } from '../../../utils/ler-planilha.js';
+import { type UpdateMatrizType } from '@repo/contracts/schemas';
 
 @Injectable()
 export class MatrizariaService {
@@ -24,73 +25,13 @@ export class MatrizariaService {
 
   async findOneById(id: number) {}
 
-  async findOneByCodMatriz(id: string) {}
+  async findOneByCodFerramental(codFerramental: string) {}
 
   async findAll() {}
 
-  async findAllByCodModelo(codModelo: string) {}
+  async findAllByProduto(produto: string) {}
 
-  async update(id: number) {}
+  async update(id: number, data: UpdateMatrizType) {}
 
   async remove(id: number) {}
-
-  async importar() {
-    const colunasBaseGeral = [
-      'Modelo',
-      'Descrição do Modelo',
-      'Produto',
-      'Descrição do componente',
-      'Grupo Maq',
-      'Descrição Grupo Máquina',
-      'Seq. Proc.',
-      'Processo',
-      'Numeração',
-      'Ferramental',
-      'Ref Matriz',
-      'Unid Ferramental',
-      'Disp Matrizes',
-      'Qtd Matrizes',
-      'Tipo de Estrutura',
-      'Linha Painel',
-      'Calendário',
-      'Sola Base',
-    ] as const;
-
-    const { baseGeral } = this.config.planilhas;
-
-    const caminhoBaseGeral = resolve(baseGeral);
-
-    console.log('[Importação] Iniciando leitura da planilha...');
-
-    const linhas = await lerPlanilha(
-      caminhoBaseGeral,
-      'BASE_GERAL',
-      colunasBaseGeral,
-    );
-
-    console.log(`[Importação] Linhas lidas: ${linhas.length}`);
-
-    const matrizes = linhas
-      .map((linha) => ({
-        codMatriz: Number(linha.),
-        codModelo: String(linha['Modelo'] ?? ''),
-        descricao: String(linha['Descrição do componente'] ?? ''),
-      }))
-
-      .filter((matriz) => matriz.codModelo.trim() !== '');
-
-    console.log(`[Importação] Matrizes processadas: ${matrizes.length}`);
-    console.log('[Importação] Iniciando inserção no banco...');
-
-    if (matrizes.length > 0) {
-      await this.matrizRepository.insert(matrizes);
-    }
-
-    console.log('[Importação] Inserção concluída.');
-
-    return {
-      total: linhas.length,
-      importados: matrizes.length,
-    };
-  }
 }

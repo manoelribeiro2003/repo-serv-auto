@@ -1,0 +1,129 @@
+<div class="flex flex-col gap-6 p-5">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex flex-col gap-1">
+      <h1 class="text-2xl font-semibold">Visão geral</h1>
+      <p class="text-sm text-muted-foreground">
+        Acompanhe a distribuição e as movimentações das matrizes.
+      </p>
+    </div>
+    <button z-button zType="outline" routerLink="/matrizaria/importacoes">Atualizar dados</button>
+  </div>
+
+  <div class="flex flex-wrap gap-5">
+    @for (indicador of indicadores(); track indicador.titulo) {
+    <z-card zSize="sm" class="w-full sm:w-[calc(50%-0.625rem)] xl:w-[calc(25%-0.9375rem)]">
+      <z-card-header>
+        <z-card-description [zDescription]="indicador.titulo" />
+      </z-card-header>
+
+      <z-card-content>
+        <p class="text-3xl font-semibold">{{ indicador.valor | number:'1.0-0' }}</p>
+
+        <p class="mt-2 text-xs text-muted-foreground">{{ indicador.descricao }}</p>
+      </z-card-content>
+    </z-card>
+    }
+  </div>
+
+  <div class="flex flex-wrap gap-5">
+    <z-card class="w-full xl:w-[calc(65%-0.625rem)]">
+      <z-card-header>
+        <z-card-title zTitle="Distribuição por depósito" />
+
+        <z-card-description zDescription="Quantidade de matrizes e divergências identificadas." />
+      </z-card-header>
+
+      <z-card-content>
+        <div class="flex flex-col gap-5">
+          @for (deposito of depositos(); track deposito.nome) {
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-medium"> {{ deposito.nome }} </span>
+
+              <span class="text-sm text-muted-foreground">
+                {{ deposito.total | number:'1.0-0' }} matrizes
+              </span>
+            </div>
+
+            <div class="h-2 w-full overflow-hidden rounded-full bg-muted">
+              <div
+                class="h-full rounded-full bg-primary"
+                [style.width.%]="
+                    calcularPercentual(
+                      deposito.divergentes,
+                      deposito.total
+                    )
+                  "
+              ></div>
+            </div>
+
+            <p class="text-xs text-muted-foreground">
+              {{ deposito.divergentes }} matrizes divergentes
+            </p>
+          </div>
+          }
+        </div>
+      </z-card-content>
+
+      <z-card-footer>
+        <button z-button zType="ghost" routerLink="/matrizaria/depositos">
+          Consultar depósitos
+        </button>
+      </z-card-footer>
+    </z-card>
+
+    <z-card class="w-full xl:w-[calc(35%-0.625rem)]">
+      <z-card-header>
+        <z-card-title zTitle="Movimentações pendentes" />
+
+        <z-card-description zDescription="Transferências aguardando execução." />
+      </z-card-header>
+
+      <z-card-content class="flex flex-1 flex-col gap-4">
+        <div>
+          <p class="text-4xl font-semibold">{{ indicadores()[2].valor }}</p>
+
+          <p class="mt-2 text-sm text-muted-foreground">movimentações precisam ser realizadas.</p>
+        </div>
+      </z-card-content>
+
+      <z-card-footer>
+        <button z-button class="w-full" routerLink="/matrizaria/movimentacoes">
+          Consultar movimentações
+        </button>
+      </z-card-footer>
+    </z-card>
+  </div>
+
+  <z-card>
+    <z-card-header>
+      <z-card-title zTitle="Últimas importações" />
+
+      <z-card-description zDescription="Histórico recente das atualizações realizadas." />
+    </z-card-header>
+
+    <z-card-content>
+      <div class="flex flex-col">
+        @for ( importacao of importacoes(); track importacao.descricao ) {
+        <div
+          class="flex flex-wrap items-center justify-between gap-3 border-b py-3 last:border-b-0"
+        >
+          <div class="flex flex-col gap-1">
+            <span class="font-medium"> {{ importacao.descricao }} </span>
+
+            <span class="text-xs text-muted-foreground"> {{ importacao.data }} </span>
+          </div>
+
+          <span class="text-sm text-muted-foreground"> {{ importacao.status }} </span>
+        </div>
+        }
+      </div>
+    </z-card-content>
+
+    <z-card-footer>
+      <button z-button zType="ghost" routerLink="/matrizaria/importacoes">
+        Consultar histórico
+      </button>
+    </z-card-footer>
+  </z-card>
+</div>

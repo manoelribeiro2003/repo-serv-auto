@@ -1,0 +1,176 @@
+<div class="flex flex-col gap-6 p-5">
+  <!-- Cabeçalho -->
+  <div class="flex flex-col gap-1">
+    <h1 class="text-2xl font-semibold">Matrizes</h1>
+
+    <p class="text-sm text-muted-foreground">Consulte e acompanhe as matrizes cadastradas.</p>
+  </div>
+
+  <!-- Filtros -->
+  <z-card>
+    <z-card-header>
+      <z-card-title zTitle="Filtros" />
+
+      <z-card-description zDescription="Pesquise por matriz, modelo ou descrição." />
+    </z-card-header>
+
+    <z-card-content>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <!-- Pesquisa -->
+        <div class="flex flex-col gap-2">
+          <label for="pesquisa" class="text-sm font-medium"> Pesquisa </label>
+
+          <input
+            id="pesquisa"
+            type="search"
+            placeholder="Matriz, modelo ou descrição"
+            class="h-10 w-full rounded-md border bg-background px-3 text-sm outline-none focus:border-primary"
+            [ngModel]="pesquisa()"
+            (ngModelChange)="atualizarPesquisa($event)"
+          />
+        </div>
+
+        <!-- Depósito -->
+        <div class="flex flex-col gap-2">
+          <label for="deposito" class="text-sm font-medium"> Depósito </label>
+
+          <select
+            id="deposito"
+            class="h-10 w-full rounded-md border bg-background px-3 text-sm outline-none focus:border-primary"
+            [ngModel]="depositoSelecionado()"
+            (ngModelChange)="atualizarDeposito($event)"
+          >
+            <option value="">Todos os depósitos</option>
+
+            @for (deposito of depositos(); track deposito) {
+            <option [value]="deposito">{{ deposito }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div class="flex flex-col gap-2">
+          <label for="status" class="text-sm font-medium"> Status </label>
+
+          <select
+            id="status"
+            class="h-10 w-full rounded-md border bg-background px-3 text-sm outline-none focus:border-primary"
+            [ngModel]="statusSelecionado()"
+            (ngModelChange)="atualizarStatus($event)"
+          >
+            <option value="">Todos os status</option>
+            <option value="correto">Correto</option>
+            <option value="divergente">Divergente</option>
+          </select>
+        </div>
+
+        <!-- Limpar -->
+        <div class="flex items-end">
+          <button z-button zType="outline" class="w-full" (click)="limparFiltros()">
+            Limpar filtros
+          </button>
+        </div>
+      </div>
+    </z-card-content>
+  </z-card>
+
+  <!-- Resultados -->
+  <z-card>
+    <z-card-header>
+      <z-card-title zTitle="Matrizes cadastradas" />
+
+      <z-card-description>
+        {{ matrizesFiltradas().length | number }} registros encontrados.
+      </z-card-description>
+    </z-card-header>
+
+    <z-card-content>
+      <div class="w-full overflow-x-auto">
+        <table class="w-full min-w-[700px] text-left text-sm">
+          <thead>
+            <tr class="border-b text-muted-foreground">
+              <th class="px-3 py-3 font-medium">Matriz</th>
+              <th class="px-3 py-3 font-medium">Modelo</th>
+              <th class="px-3 py-3 font-medium">Descrição</th>
+              <th class="px-3 py-3 font-medium">Depósito</th>
+              <th class="px-3 py-3 font-medium">Quantidade</th>
+              <th class="px-3 py-3 font-medium">Status</th>
+              <th class="px-3 py-3 font-medium"></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (matriz of matrizesPaginadas(); track matriz.id) {
+            <tr class="border-b transition-colors hover:bg-muted/50">
+              <td class="px-3 py-3 font-medium">{{ matriz.codigo }}</td>
+
+              <td class="px-3 py-3">{{ matriz.modelo }}</td>
+
+              <td class="px-3 py-3">{{ matriz.descricao }}</td>
+
+              <td class="px-3 py-3">{{ matriz.deposito }}</td>
+
+              <td class="px-3 py-3">{{ matriz.quantidade | number }}</td>
+
+              <td class="px-3 py-3">
+                @if (matriz.status === 'correto') {
+                <span
+                  class="rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-600"
+                >
+                  Correto
+                </span>
+                } @else {
+                <span
+                  class="rounded-full bg-yellow-500/10 px-2 py-1 text-xs font-medium text-yellow-600"
+                >
+                  Divergente
+                </span>
+                }
+              </td>
+
+              <td class="px-3 py-3 text-right">
+                <button z-button zType="ghost" (click)="consultarMatriz(matriz)">Detalhes</button>
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="7" class="px-3 py-10 text-center text-muted-foreground">
+                Nenhuma matriz encontrada.
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </z-card-content>
+
+    <!-- Paginação -->
+    <z-card-footer>
+      <div class="flex w-full flex-wrap items-center justify-between gap-4">
+        <p class="text-sm text-muted-foreground">
+          Página {{ paginaAtual() }} de {{ totalPaginas() }}
+        </p>
+
+        <div class="flex gap-2">
+          <button
+            z-button
+            zType="outline"
+            [disabled]="paginaAtual() === 1"
+            (click)="paginaAnterior()"
+          >
+            Anterior
+          </button>
+
+          <button
+            z-button
+            zType="outline"
+            [disabled]="paginaAtual() === totalPaginas()"
+            (click)="proximaPagina()"
+          >
+            Próxima
+          </button>
+        </div>
+      </div>
+    </z-card-footer>
+  </z-card>
+</div>

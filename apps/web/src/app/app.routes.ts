@@ -1,9 +1,9 @@
 import { Home } from './home/home';
 import { CadastroPlastisol } from './automations/fabrica-1/engenharia/cadastro-plastisol/cadastro-plastisol';
-import { VerMatrizesFab3 } from './automations/fabrica-3/matrizaria/ver-matrizes-fab-3/ver-matrizes-fab-3';
-import { CadastrarMatrizFab3 } from './automations/fabrica-3/matrizaria/cadastrar-matriz-fab-3/cadastrar-matriz-fab-3';
 
 import { AppRoute } from './shared/utils/navigation/navigation';
+import { VisaoGeral } from './automations/fabrica-3/matrizaria/visao-geral/visao-geral';
+import { Matrizes } from './automations/fabrica-3/matrizaria/matrizes/matrizes';
 
 export const routes: AppRoute[] = [
   {
@@ -43,15 +43,15 @@ export const routes: AppRoute[] = [
     children: [
       {
         path: '',
-        redirectTo: 'ver-matrizes',
+        redirectTo: 'visao-geral',
         pathMatch: 'full',
       },
       {
-        path: 'ver-matrizes',
-        component: VerMatrizesFab3,
+        path: 'visao-geral',
+        component: VisaoGeral,
         data: {
-          title: 'Ver Matrizes Fab 3',
-          sidebarTitle: 'Ver matrizes',
+          title: 'Visão Geral de Matrizes',
+          sidebarTitle: 'Visão Geral',
           showOnHome: true,
           description: 'Mostra informações sobre matrizes da Fábrica 3.',
           steps: [
@@ -71,18 +71,14 @@ export const routes: AppRoute[] = [
         },
       },
       {
-        path: 'cadastrar-matriz',
-        component: CadastrarMatrizFab3,
+        path: 'matrizes',
+        component: Matrizes,
         data: {
-          title: 'Cadastrar Matriz Fab 3',
-          sidebarTitle: 'Cadastrar matriz',
-          showOnHome: false,
-          description: 'Cadastra matrizes na base da matrizaria FAB 3.',
-          steps: [
-            {
-              title: 'Insere dados nos depósitos interno e externo.',
-            },
-          ],
+          title: 'Tabela das matrizes da Fab. 3',
+          sidebarTitle: 'Matrizes',
+          showOnHome: true,
+          description: 'Mostra tabela com todas as matrizes da fábrica 3.',
+          steps: [],
         },
       },
     ],

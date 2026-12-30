@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DateTimeSchema } from "./utils/date-transformer.js";
+import { DateTimeSchema } from "../utils/date-transformer.js";
 
 // Permissões de acesso
 export const UserRoleSchema = z
